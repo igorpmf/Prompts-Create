@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Códigos Secretos do ChatGPT para Imagem</title>
+    <meta
+      name="description"
+      content="Catálogo visual pesquisável com 184 comandos de câmera, enquadramento, iluminação, lentes, estilos cinematográficos e processos fotográficos."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="app-main" class="container">
+      <!-- Barra Superior de Controle -->
+      <div class="top-controls">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Buscar"
+            aria-label="Buscar códigos, categorias ou descrições"
+            autocomplete="off"
+          />
+          <button id="clear-search-btn" class="clear-search-btn hidden" type="button" aria-label="Limpar busca">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <button id="favorites-toggle-btn" class="favorites-btn" type="button" aria-pressed="false">
+          <svg class="star-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span>favoritos</span>
+          <span id="favorites-count-badge" class="fav-count hidden">0</span>
+        </button>
+      </div>
+
+      <!-- Filtros de Categoria -->
+      <nav id="category-bar" class="category-bar" aria-label="Filtrar por categoria"></nav>
+
+      <!-- Barra de Status -->
+      <div id="status-bar" class="status-bar">
+        <div class="status-left">
+          <p id="status-text" class="status-text"></p>
+          <span id="status-category-badge" class="status-badge hidden"></span>
+          <span id="status-fav-badge" class="status-badge status-badge-fav hidden">Favoritos</span>
+        </div>
+        <button id="reset-all-btn" class="reset-btn hidden" type="button">Restaurar todos</button>
+      </div>
+
+      <!-- Grade de Cards -->
+      <section id="cards-grid" class="cards-grid" aria-label="Catálogo de códigos"></section>
+
+      <!-- Estado Vazio -->
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+            <path d="m8 8 6 6" />
+          </svg>
+        </div>
+        <h2>Nenhum código encontrado</h2>
+        <p>Tente outro termo de busca ou remova os filtros aplicados.</p>
+        <button id="empty-clear-btn" class="btn-amber" type="button">Limpar filtros</button>
+      </div>
+    </main>
+
+    <!-- Lightbox em Tela Cheia -->
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Visualização ampliada">
+      <button id="lb-prev-desktop" class="lb-nav-desktop lb-prev" type="button" aria-label="Código anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6" /></svg>
+      </button>
+
+      <div class="lb-card">
+        <button id="lb-close-btn" class="lb-close" type="button" aria-label="Fechar visualização">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+        </button>
+
+        <div class="lb-image-wrap">
+          <img id="lb-img" src="" alt="" />
+        </div>
+
+        <div class="lb-body">
+          <div class="lb-header">
+            <div class="lb-title-group">
+              <h2 id="lb-code" class="lb-code"></h2>
+              <span id="lb-category" class="lb-category"></span>
+            </div>
+            <div class="lb-nav-mobile">
+              <button id="lb-prev-mobile" class="lb-nav-btn" type="button" aria-label="Anterior">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <button id="lb-next-mobile" class="lb-nav-btn" type="button" aria-label="Próximo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <p id="lb-desc" class="lb-desc"></p>
+
+          <div class="lb-actions">
+            <button id="lb-copy-btn" class="btn-amber" type="button"></button>
+            <button id="lb-builder-btn" class="btn-secondary" type="button"></button>
+            <button id="lb-fav-btn" class="btn-secondary" type="button"></button>
+          </div>
+        </div>
+      </div>
+
+      <button id="lb-next-desktop" class="lb-nav-desktop lb-next" type="button" aria-label="Próximo código">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6" /></svg>
+      </button>
+    </div>
+
+    <!-- Construtor de Prompt Flutuante -->
+    <aside id="prompt-builder" class="prompt-builder hidden" aria-label="Construtor de Prompt">
+      <div class="pb-inner">
+        <div class="pb-top">
+          <div class="pb-left">
+            <span id="pb-count" class="pb-count"></span>
+            <div id="pb-chips" class="pb-chips"></div>
+          </div>
+          <div class="pb-actions">
+            <button id="pb-clear-btn" class="btn-secondary btn-sm" type="button">Limpar</button>
+            <button id="pb-expand-btn" class="btn-secondary btn-sm" type="button" aria-expanded="false">Expandir</button>
+            <button id="pb-copy-btn" class="btn-amber btn-sm" type="button">Copiar Prompt Completo</button>
+          </div>
+        </div>
+
+        <div id="pb-expanded" class="pb-expanded hidden">
+          <div>
+            <label for="pb-subject-input" class="pb-label">Assunto principal do prompt</label>
+            <input
+              id="pb-subject-input"
+              type="text"
+              value="Retrato de uma pessoa em ambiente urbano"
+              placeholder="Descreva o assunto principal..."
+            />
+          </div>
+          <div>
+            <span class="pb-label">Pré-visualização combinada</span>
+            <div id="pb-preview" class="pb-preview"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+      <span id="toast-msg"></span>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

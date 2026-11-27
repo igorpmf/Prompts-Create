@@ -1,0 +1,8 @@
+{
+  "name": "Códigos Secretos do ChatGPT para Imagem",
+  "description": "Catálogo visual pesquisável com 184 comandos de câmera, enquadramento, iluminação, lentes, estilos cinematográficos e processos fotográficos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
